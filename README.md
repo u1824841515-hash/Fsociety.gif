@@ -1,24 +1,26 @@
 # fsociety in your terminal
 
-A looping, 135-frame ASCII animation made from the supplied GIF. Red, cyan, and white ANSI text recreates the glitch effect in a 64-column by 23-row terminal.
+A looping, 135-frame animation drawn with uppercase letters.
 
-## Run locally
+## Share with friends using Windows CMD
 
-Open a Command Prompt tab in Windows Terminal. In this folder, run:
+Paste this into an interactive Command Prompt with at least 65 columns and 24 rows. It uses Windows PowerShell to fetch the frame data from GitHub and play it locally. Press Ctrl+C to stop.
 
-    node server.mjs
+    powershell.exe -NoProfile -Command "$f=ConvertFrom-Json ((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/u1824841515-hash/Fsociety.gif/main/letters.json').Content); [Console]::Clear(); while($true){foreach($a in $f){[Console]::SetCursorPosition(0,0); foreach($line in ($a[1] -split '\r?\n')){[Console]::WriteLine($line.PadRight(64))}; Start-Sleep -Milliseconds $a[0]}}"
 
-In a second Command Prompt tab, run:
+## Stream the color version locally
 
-    curl.exe -N -s http://127.0.0.1:8787/fsociety
+Run node server.mjs with Node.js 22+ in one tab. In a separate Command Prompt tab in Windows Terminal, run:
 
-Press Ctrl+C to stop playback. Add ?once=1 to the end of the URL to play one loop and exit. The local server uses Node.js 22+ and has no package dependencies.
+    curl.exe -Ns http://127.0.0.1:8787/fsociety
 
-## Share a public curl URL
+Press Ctrl+C to stop. Add ?once=1 to the end of the URL to play one loop and exit.
 
-Put the project files in a GitHub repository and connect that repository to a Cloudflare Worker using Workers Builds. Use the Worker name fsociety-curl, matching wrangler.jsonc, and the deploy command npx wrangler deploy.
+## Host the color stream
 
-    curl.exe -N -s https://fsociety-curl.YOUR-SUBDOMAIN.workers.dev/fsociety
+Connect this GitHub repository to a Cloudflare Worker using Workers Builds. Use the Worker name fsociety-curl, matching wrangler.jsonc, and the deploy command npx wrangler deploy.
+
+    curl.exe -Ns https://fsociety-curl.YOUR-SUBDOMAIN.workers.dev/fsociety
 
 Replace YOUR-SUBDOMAIN with your Cloudflare Workers subdomain.
 
